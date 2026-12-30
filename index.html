@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Inspect OpenRTB bid requests and responses, check auction mismatches and compare JSON locally in your browser.">
+  <title>OpenRTB Inspector</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="json.js"></script>
+  <script defer src="inspect.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1><img src="icon.svg" width="38" height="38" alt="">OpenRTB Inspector</h1>
+      <span class="local"><i data-icon="shield"></i><span data-i="local"></span></span>
+      <label class="picker language"><i data-icon="globe"></i>
+        <select id="lang" aria-label="Language / Язык"><option value="en">EN</option><option value="ru">RU</option></select>
+        <i data-icon="down"></i>
+      </label>
+      <button id="guideButton" data-label="guide"><i data-icon="book"></i><span data-i="guide"></span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <nav aria-label="Mode">
+        <button id="inspectTab" aria-pressed="true"><i data-icon="scan"></i><span data-i="inspect"></span></button>
+        <button id="diffTab" aria-pressed="false"><i data-icon="split"></i><span data-i="compare"></span></button>
+      </nav>
+      <div class="actions">
+        <div class="samples">
+          <button id="examples" aria-controls="sampleList" aria-expanded="false"><i data-icon="layers"></i><span data-i="load"></span><i data-icon="down"></i></button>
+          <div id="sampleList" hidden></div>
+        </div>
+        <button id="clear"><i data-icon="clear"></i><span data-i="clear"></span></button>
+      </div>
+    </div>
+    <div class="editors"></div>
+    <div class="run-row">
+      <div id="transport">
+        <label><span data-i="http"></span>
+          <span class="picker">
+            <select id="status">
+              <option value="" data-i="auto"></option>
+              <option value="200">200 OK</option>
+              <option value="204" data-i="empty"></option>
+              <option value="0" data-i="timeout"></option>
+              <option value="400">400 Bad Request</option>
+              <option value="401">401 Unauthorized</option>
+              <option value="403">403 Forbidden</option>
+              <option value="404">404 Not Found</option>
+              <option value="408">408 Timeout</option>
+              <option value="429">429 Rate Limited</option>
+              <option value="500">500 Server Error</option>
+              <option value="502">502 Bad Gateway</option>
+              <option value="503">503 Unavailable</option>
+              <option value="504">504 Timeout</option>
+            </select>
+            <i data-icon="down"></i>
+          </span>
+        </label>
+        <label><span data-i="latency"></span>
+          <span class="lat-input"><input type="text" inputmode="decimal" id="latency" placeholder="—" maxlength="12" autocomplete="off"><span>ms</span></span>
+        </label>
+      </div>
+      <button class="primary" id="run"><i data-icon="play"></i><span></span><kbd></kbd></button>
+    </div>
+    <section class="results" aria-labelledby="heading">
+      <div class="result-head">
+        <h2 id="heading"></h2>
+        <div class="badges" aria-live="polite"></div>
+        <button id="export" data-label="export"><i data-icon="download"></i><span data-i="export"></span></button>
+      </div>
+      <div id="summary"></div>
+      <div id="findings"></div>
+    </section>
+    <noscript>Enable JavaScript to inspect JSON locally.</noscript>
+  </main>
+
+  <template id="editor">
+    <section class="editor">
+      <div class="editor-head">
+        <h2><i class="kind"></i><span></span></h2>
+        <div class="editor-actions">
+          <button data-label="upload"><i data-icon="upload"></i></button>
+          <button data-label="copy"><i data-icon="copy"></i></button>
+          <button data-label="format"><i data-icon="braces"></i></button>
+          <button data-label="expand"><i data-icon="expand"></i></button>
+        </div>
+        <input hidden type="file" accept=".json,.txt,application/json,text/plain">
+      </div>
+      <div class="workarea">
+        <div class="gutter" aria-hidden="true"><div></div></div>
+        <div class="code">
+          <pre aria-hidden="true"></pre>
+          <textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" translate="no"></textarea>
+        </div>
+      </div>
+      <div class="editor-foot"><span class="size"></span><span class="cursor"></span></div>
+    </section>
+  </template>
+  <dialog id="guide">
+    <div class="dialog-head"><h2 data-i="guide"></h2><button data-label="close"><i data-icon="close"></i></button></div>
+    <div id="help"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
