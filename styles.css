@@ -264,3 +264,6 @@ dialog::backdrop { background: #11193366; }
   .code textarea { color: CanvasText; -webkit-text-fill-color: CanvasText; }
   .code pre { visibility: hidden; }
 }
+
+.author-links { padding-block: 1rem 1.5rem; color: var(--muted); font-size: .875rem; text-align: center; }
+.author-links a { color: inherit; text-underline-offset: .18em; }

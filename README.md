@@ -1,6 +1,6 @@
 # OpenRTB Inspector
 
-A browser workbench for checking OpenRTB bid requests and responses, troubleshooting auction mismatches, and comparing JSON. Available in English and Russian.
+A browser workbench for checking OpenRTB bid requests and responses, troubleshooting auction mismatches, and comparing JSON.
 
 **[Open the live demo](https://founderbyai.github.io/openrtb-inspector/)** · [Download for offline use](https://github.com/FounderByAI/openrtb-inspector/archive/refs/heads/main.zip)
 
@@ -38,4 +38,6 @@ Edit the static files directly. The JSON reader lives in `json.js`, the checks i
 node --test test/inspector.test.cjs
 ```
 
-[MIT License](LICENSE) · FounderByAI
+[MIT License](LICENSE)
+
+Built by [Evgeny](https://github.com/FounderByAI) · [X](https://x.com/FounderByAI) · [Telegram](https://t.me/FounderByAI)
